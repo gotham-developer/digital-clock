@@ -1,0 +1,42 @@
+.neon-box {
+  position: relative;
+  background: linear-gradient(135deg, #14ffe9, #ffeb3b, #ff00e0);
+  padding: 12px;
+  border-radius: 1rem;
+  animation: hueShift 2s linear infinite;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* Glow layer 1 */
+.neon-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  /* inherits animated gradient */
+  border-radius: inherit;
+  filter: blur(20px);
+  /* static */
+  z-index: -1;
+}
+
+/* Glow layer 2 */
+.neon-box::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  /* inherits animated gradient */
+  border-radius: inherit;
+  filter: blur(40px);
+  /* static */
+  z-index: -2;
+}
+
+/* Animate hue only on parent */
+@keyframes hueShift {
+  100% {
+    filter: hue-rotate(360deg);
+  }
+}
